@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>AI在线建站工具</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(135deg,#141e30,#243b55);
+    color: white;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 40px;
+}
+
+.box {
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    border-radius: 15px;
+}
+
+input {
+    width: 95%;
+    padding: 10px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 8px;
+}
+
+button {
+    padding: 10px 15px;
+    margin: 5px;
+    border: none;
+    border-radius: 8px;
+    background: #00c6ff;
+    color: white;
+    cursor: pointer;
+}
+
+pre {
+    background: rgba(0,0,0,0.4);
+    padding: 15px;
+    border-radius: 10px;
+    white-space: pre-wrap;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🚀 AI在线建站工具</h1>
+
+<div class="box">
+
+<input id="name" placeholder="名字">
+<input id="intro" placeholder="一句简介">
+<input id="skills" placeholder="技能（用逗号分隔）">
+
+<button onclick="generate()">生成网站</button>
+<button onclick="copyCode()">复制代码</button>
+<button onclick="downloadHTML()">下载网页</button>
+
+<pre id="output"></pre>
+
+</div>
+
+</div>
+
+<script>
+
+let finalCode = "";
+
+function generate() {
+
+    let name = document.getElementById("name").value;
+    let intro = document.getElementById("intro").value;
+    let skills = document.getElementById("skills").value;
+
+    let skillList = skills.split(",");
+
+    finalCode = `
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>${name}的主页</title>
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    background: linear-gradient(135deg,#74ebd5,#ACB6E5);
+    padding-top: 100px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    width: 400px;
+    margin: auto;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.skill {
+    display: inline-block;
+    padding: 5px 10px;
+    background: #eee;
+    margin: 5px;
+    border-radius: 8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h1>${name}</h1>
+<p>${intro}</p>
+
+<h3>技能</h3>
+${skillList.map(s => `<span class="skill">${s}</span>`).join("")}
+</div>
+
+</body>
+</html>
+`;
+
+    document.getElementById("output").innerText = finalCode;
+}
+
+function copyCode() {
+    navigator.clipboard.writeText(finalCode);
+    alert("代码已复制！");
+}
+
+function downloadHTML() {
+    let blob = new Blob([finalCode], {type: "text/html"});
+    let a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "my-page.html";
+    a.click();
+}
+
+</script>
+
+</body>
+</html>
